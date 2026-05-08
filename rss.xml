@@ -1,0 +1,49 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+	<title>Thien Ng's Blog</title>
+	<link>https://walterclementsjr.github.io</link>
+	<atom:link href="https://walterclementsjr.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+	<description>Thien's Essays</description>
+	<language>en-us</language>
+	<pubDate>2023-01-01 00:00:00 &#43;0000 UTC</pubDate>
+	<lastBuildDate>Fri, 08 May 2026 04:10:31 UTC</lastBuildDate>
+
+	<item>
+<title>My job</title>
+	<link>https://walterclementsjr.github.io/posts/2025-job-status.html</link>
+	<pubDate>Thu, 01 May 2025 00:00:00 UTC</pubDate>
+	<guid>posts/2025-job-status.html</guid>
+</item>
+<item>
+<title>I&#39;m done with my Tmux config</title>
+	<link>https://walterclementsjr.github.io/posts/2025-tmux-config.html</link>
+	<pubDate>Fri, 21 Feb 2025 00:00:00 UTC</pubDate>
+	<guid>posts/2025-tmux-config.html</guid>
+</item>
+<item>
+<title>My devtools journey</title>
+	<link>https://walterclementsjr.github.io/posts/2023-devtools.html</link>
+	<pubDate>Sat, 01 Jul 2023 00:00:00 UTC</pubDate>
+	<guid>posts/2023-devtools.html</guid>
+</item>
+<item>
+<title>SEO is ruining my Google search</title>
+	<link>https://walterclementsjr.github.io/posts/2023-seo.html</link>
+	<pubDate>Sun, 11 Jun 2023 00:00:00 UTC</pubDate>
+	<guid>posts/2023-seo.html</guid>
+</item>
+<item>
+<title>My writing is in peril</title>
+	<link>https://walterclementsjr.github.io/posts/2023-writing.html</link>
+	<pubDate>Wed, 10 May 2023 00:00:00 UTC</pubDate>
+	<guid>posts/2023-writing.html</guid>
+</item>
+<item>
+<title>Rolling my own SSG</title>
+	<link>https://walterclementsjr.github.io/posts/2023-ssg.html</link>
+	<pubDate>Mon, 01 May 2023 00:00:00 UTC</pubDate>
+	<guid>posts/2023-ssg.html</guid>
+</item>
+
+</channel>
+</rss>
