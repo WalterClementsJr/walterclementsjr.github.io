@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+		<meta charset="UTF-8">
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS Feed"
+      href="/rss.xml"
+    />
+    <title>Rolling my own SSG</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=12.0, minimum-scale=1.0, user-scalable=yes"
+    />
+  </head>
+
+  <body>
+    <br />
+    <center>
+		<div style="display: inline-block; vertical-align: middle; margin: 2em">
+        <a href="/" class="title"><b>THIEN NG</b></a
+        ><br />
+        <hr />
+        <div style="text-align: justify; display: inline-block; width: 100%">
+          <a class="title" href="/about.html">ABOUT</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/blogroll.html">BLOGROLL</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </center>
+    <div id="content">
+      <h1>Rolling my own SSG</h1><p>As a terminally online programmer, it is the norm to see a lot of people in my profession with their own technical blog, like it's a rite of passage or some sort.<br/>## Implementation<br/>---<br/></p><p>The obvious solution for a blog would be a static website. Raw XML to the browser baby, no extra computing on the client or server required. But writing HTML is really boring, and it doesn't make a good blog post, so the next step was to look for a Static Site Generator.<br/></p><p>SSG has been a very well-trodden path, because everyone has written some of them in their life and regret about it, there are tons of reusable, battle tested solutions to choose from, like Next, React, Jekyll, Hugo, and the list goes on forever. I was really tempted to use any one of them, but I couldn't shake the feeling that these tools are just an overkill for what I was going for.<br/></p><p>And with all libraries and frameworks revolutionize the way to code, I've come to realization that "integration engineer" would be a better title for web developers. Rather than programming, my day to day work consists of putting hacks on top of hacks glueing many other experts's "context agnostic" program together. Even on campus, we're taught framework facts, instead of how they came to be. Programming is a fun activity, and to dumb it down by imposing a limit on what you can do does more harm than good, at least for my own development.<br/></p><p>So that's one reason why I decided to write my own SSG. It can be extremely simple or massive Goldberg contraption.<br/>You can start from writing static HTML, chain shell scripts together with templating tools like envsubt, jinja, string template in any programming language,... Build fragments and put a page together.<br/>After that, you could try to make it more "general" to handle everything! Then you watch as weeks passed and you still haven't written a single post yet. "I need to rewrite the routing mechanism to the donkey-rider pattern, implement hot-reload and configurable hooks in YAML...".<br/>So be careful, PHP started off as an engine to render HTML <a href="#foot1" id="ref1">[^1]</a>. A few more primitives and constructs later, it was a full-blown Turing complete programming language and it is now the most used choice for SSR projects, powering ~80% of websites on the internet, and has been for a long time.<br/></p><p>Since I don't want that to happen to me, I just put some Go together. And as a challenge, I just used standard Go, no 3rd party lib, no worries. At the very least, it can parse Markdown and convert it into HTML. The parsing is certainly not without its quirks, but good enough for my use case. (Update: I just also put together some RSS for readers over 40!).<br/></p><p>Then the hard part came: styling the site. I hate it because I have a weird obsession with where things should go, I've wasted so many hours just to catch something by a pixel. My ideal CSS file has 0 lines, but I don't live in that utopia. <a href="https://motherfuckingwebsite.com/">This is the classic</a> I think of when I see sites with animated meteor showers and overlays and buttons with 30 transitions that torture my laptop whenever I load it up. My favourite blogs are formatted like a printed science journal. My screen is in 90% gray scale. I also disable Javascript. My loss for not seeing any of it.<br/><!-- Hidden rant: When Google announced its new design for the login page, you know what it's like? It's like repainting your house, but the paint is already fine and can last through millennia, but you have a paint guy on contract for 3 years and still have to pay him, so the wall is getting painted tomorrow, again! But instead of one, they have hundreds and then they have to lay off actual useful things (<em>cough cough</em> Google Cache <em>cough cough</em>) to feed what they think is useful. And then they still can't do their job properly. I'm looking at their apps' icons on Android and they are almost the same, I still open Maps instead of Drive. Youtube UI changes every month but more ads, unrelated search result, and worse performance for Firefox users are all I see. Everything is horrible. --><br/></p><h2>Conclusion<br/></h2><hr/><p>The most important thing to keep in mind is, if it doesn't seem fun to put together your own SSG, don't! You have to enjoy it, or you would eventually stop. If writing is all you want to do, then by all means, use any blogging platform. This has not been a guide on how to write one, just convincing you to try if you haven't already. The computing world is incredibly diverse, there are way more tech than a list of "what JS frameworks is trending this month", where things don't break on the next <code>npm install</code> and grandma's Bloxsom site still works after 20 years.<br/></p><p><br><br><br><br/></p><p>- [1] Early PHP was kinda like C preprocessor in a way that they copy text into a file. <a id="foot1" href="#ref1">↩</a><br/></p>
+    </div>
+  </body>
+</html>

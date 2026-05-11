@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+		<meta charset="UTF-8">
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS Feed"
+      href="/rss.xml"
+    />
+    <title>Dotfiles setup</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=12.0, minimum-scale=1.0, user-scalable=yes"
+    />
+  </head>
+
+  <body>
+    <br />
+    <center>
+		<div style="display: inline-block; vertical-align: middle; margin: 2em">
+        <a href="/" class="title"><b>THIEN NG</b></a
+        ><br />
+        <hr />
+        <div style="text-align: justify; display: inline-block; width: 100%">
+          <a class="title" href="/about.html">ABOUT</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/blogroll.html">BLOGROLL</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </center>
+    <div id="content">
+      <h1>Dotfiles setup</h1><p>I've churned through many system installations over the years, from switching laptops, moving between OSs, distro hopping. Imagine how many hours of groaning I would endure to reinstall the tools I need, manually, for many times. Then the settings for them. Then syncing them across different machines. Customizing and adapting tools for my workflow makes me more productive, to a point that I would look clueless without my shell aliases.<br/></p><h2>Package management<br/></h2><hr/><p>On Windows, I had some PowerShell scripts to install dev tools with <code>Chocolatey</code>, which somehow was the biggest package manager at the time <a href="#foot1" id="ref1">[^1]</a>, for a long time. And note that it's on Windows, Microsoft's front yard, a product they have total monopoly over. MS then hastily released <code>WinGet</code> in 2020, but unlike the terminal land, this race was already over. Popular automation systems like <code>puppet</code>, <code>chef</code>, <code>salt</code> have been running with Chocolatey modules, sysadmins have used them for years, and WinGet, despite being backed by the largest tech corporation in history <a href="#foot2" id="ref2">[^2]</a>, was still learning to walk & tripping on its own shoelaces. Couple with the existing OS's hostility to users, and turns out that when programmers love WSL, staying on Windows' cosplay of Linux is getting hard to justify.<br/></p><p>In Linux world, things are simpler, because MSFT made Intune for a reason. Installing apps is already handled by the great package managers, so I just slung shell scripts together to get what I want. I did try and introduced <code>Ansible</code> to complicate/simplify package installations a bit (depends on how you see it). It has been a mixed experience. The declarative syntax is simpler than raw bash, has way better readability, but those don't come free. You have to write YAML (or worse, YAML templating), debugging from reading its output isn't great, and by god is Ansible slow as snails.<br/></p><h2>Organization<br/></h2><hr/><p>Next was figuring out configuration files. Back when I didn't even know what dotfiles was, the git repo storing all of my app settings was at the user directory "~". Single source of truth, commit files where they are. It was the least elaborated setup, no symlink, no copying, no extra tools, just a bare git repo <a href="#foot3" id="ref3">[^3]</a>. But opening that folder inside an editor to see a giant list of entries I didn't want to see, and back when I used VSCode, my laptop visually glitched from indexing every damn folder. So it was sound to choose another tool that group dotfiles together, and boy did they have many of them.<br/>I ended up using <code>chezmoi</code> for a while, but eventually dropped it. I didn't use much of custom hooks, secrets management, or utilize its template scripting abilities across fleet of nodes on different OSs. I wanted to test a install scripts from a hook locally, and every time I ran <code>chezmoi install</code>, I had to run a state reset after because the state would have blocked the hook from running again. It stores the files in 2 places, doubling the size of the state diagram because of bidirectional interactions, so I wasn't always confident whether my updates would show up. And it changed my files' names into its own format! Compare to the old setup, this thing was rocket science.<br/></p><p>And there I was, reconsidering <code>GNU Stow</code>. This was one of the "why the hell didn't I use this before". Probably when I heard of 1990s CLI written in Perl, the 1st impression was "dated + unwieldy". A new thing written in my favourite Go, with all the bells & whistles, and I immediately thought of a perfect tool that could solve all present & future problems without a shadow of a doubt. I guess hubris really got me. Stow is easy and intuitive, just <code>mv</code> files/dirs you want to track into the dotfiles folder, <code>stow</code> to create a symlink back to where it was. In a market where "simple things survive", I'm not sure if it is the final solution before I come back to bare git, but pretty sure that this is sucks<br/></p><h2>Putting it all together<br/></h2><hr/><p>On a fresh system, I just need to download and run the install script, which installs Ansible, executes Ansible plays and pull everything I need, then Stow gives me a preview before distributing dotfiles and I would just need to confirm. Everything is packaged nicely in:<br/></p><pre><code>curl -fsSL https://raw.githubusercontent.com/WalterClementsJr/dotfiles/refs/heads/master/install.sh | sh
+</code></pre><h2>Further exploration<br/></h2><hr/><p>This is just scratching the surface of the dotfiles world. I still haven't successfully one-shot a machine from bare metal to workstation unattended with <code>Kickstart</code> just yet. For a truly ironclad guarantee of reproducibility, where I can have a config that generates the same system image over and over without being single bit off, every time, for eternity, <code>Nix</code> would be an interesting stack to invest.<br/></p><p><br><br/><br><br/><br><br/></p><p>[1] I intentionally left out GUI apps (MS Store, Ninite,...), and Unix-like environments (Cygwin, Pacman,...) <a id="foot1" href="#ref1">↩</a><br/>[2] <a href="https://news.ycombinator.com/item?id=23331287">The Day AppGet Died</a>: Discussion on Microsoft's interaction with the developer of AppGet, another package manager, before WinGet's release <a id="foot2" href="#ref2">↩</a><br/>[3] <a href="https://www.atlassian.com/git/tutorials/dotfiles">Dotfiles: Best way to store in a bare git repository</a>. <a id="foot3" href="#ref3">↩</a><br/></p>
+    </div>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 :root {
-  --main-bg: #d5c4a1;
+  /* --main-bg: #fbf1c7; */
+  --main-bg: cornsilk;
 }
 
 html {
@@ -51,14 +52,26 @@ sup {
   font-size: 0.65em;
 }
 
+code {
+  color: crimson;
+}
+
 pre {
   font-family: monospace;
-  background-color: white;
+  background-color: wheat;
   border: 1px solid Black;
   padding-left: 2%;
   padding-top: 1ch;
   padding-bottom: 1ch;
-  overflow: hidden;
+
+  display: block;
+  overflow-x: auto;
+
+  code {
+    font-weight: normal;
+    color: black;
+    background-color: wheat;
+  }
 }
 
 h1,
@@ -69,7 +82,7 @@ h5,
 h6 {
   font-weight: bold;
   text-transform: uppercase;
-  margin-top: 4ch;
+  margin-top: 2ch;
 }
 
 /* For small screen devices */
@@ -77,6 +90,10 @@ h6 {
   * {
     font-size: 12px;
   }
+}
+
+.title {
+  text-decoration: none;
 }
 
 img.pixel,
@@ -106,13 +123,6 @@ blockquote div {
   text-transform: none;
   text-align: right;
   width: 100%;
-}
-
-code {
-  margin: 0.4em;
-  font-weight: bold;
-  padding-left: 0.3ch;
-  padding-right: 0.3ch;
 }
 
 table.hard,
