@@ -5,13 +5,19 @@
 	<atom:link href="https://walterclementsjr.github.io/rss.xml" rel="self" type="application/rss+xml"/>
 	<description>Thien's Essays</description>
 	<language>en-us</language>
-	<pubDate>2023-01-01 00:00:00 &#43;0000 UTC</pubDate>
-	<lastBuildDate>Mon, 11 May 2026 16:54:41 &#43;07</lastBuildDate>
+	<pubDate>2023-01-01 00:00:00 +0000 UTC</pubDate>
+	<lastBuildDate>Sun, 01 Nov 2026 15:26:02 UTC</lastBuildDate>
 
 	<item>
-<title>Blog writing</title>
+<title>Recovering Linux installation from a USB stick</title>
+	<link>https://walterclementsjr.github.io/posts/2025-recover-from-live-env.html</link>
+	<pubDate>Mon, 28 Jul 2025 00:00:00 UTC</pubDate>
+	<guid>posts/2025-recover-from-live-env.html</guid>
+</item>
+<item>
+<title>Everyone should write more</title>
 	<link>https://walterclementsjr.github.io/posts/2025-writing.html</link>
-	<pubDate>Sat, 01 Mar 2025 00:00:00 UTC</pubDate>
+	<pubDate>Thu, 01 May 2025 00:00:00 UTC</pubDate>
 	<guid>posts/2025-writing.html</guid>
 </item>
 <item>

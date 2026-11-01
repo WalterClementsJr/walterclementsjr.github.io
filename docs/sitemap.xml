@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	
+  <url>
+    <loc>index.html</loc>
+  </url>
+	
+  <url>
+    <loc>about.html</loc>
+  </url>
+	
+  <url>
+    <loc>blogroll.html</loc>
+  </url>
+	
+  <url>
+    <loc>rss.xml</loc>
+  </url>
+	
+  <url>
+    <loc>posts/2025-recover-from-live-env.html</loc>
+  </url>
+	
+  <url>
+    <loc>posts/2025-writing.html</loc>
+  </url>
+	
+  <url>
+    <loc>posts/2023-dotfiles.html</loc>
+  </url>
+	
+  <url>
+    <loc>posts/2023-ssg.html</loc>
+  </url>
+	
+</urlset>

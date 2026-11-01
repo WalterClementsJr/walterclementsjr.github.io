@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+		<meta charset="UTF-8">
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS Feed"
+      href="/rss.xml"
+    />
+    <title>Recovering Linux installation from a USB stick</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=12.0, minimum-scale=1.0, user-scalable=yes"
+    />
+  </head>
+
+  <body>
+    <br />
+    <center>
+		<div style="display: inline-block; vertical-align: middle; margin: 2em">
+        <a href="/" class="title"><b>THIEN NG</b></a
+        ><br />
+        <hr />
+        <div style="text-align: justify; display: inline-block; width: 100%">
+          <a class="title" href="/about.html">ABOUT</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/blogroll.html">BLOGROLL</a>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <a class="title" href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </center>
+    <div id="content">
+      <h1>Recovering Linux installation from a USB stick</h1><small>July 7 2025</small><br><br><hr><p>Being comfortable with using Linux gave me a false sense security that I shouldn't have developed, especially in a system that gives you unrestricted authority where you can brick it in one command.<br/></p><p>Last weekend, I woke up to a unsuccessful <code>Fedora</code> system update because my <code>/boot</code> partition was full <a href="#foot1" id="ref1">[^1]</a>, which prevented the installation of the latest kernel.<br/>This obviously wouldn't be complicated if I were to have any decent amount of lucidity, just <code>dnf list kernel --installed</code>, then <code>dnf remove "kernel*[version]"</code> for each old version I had. Unfortunately I was in ahead of myself, went into <code>/boot</code> then precipitately erased old kernels' files one by one with <code>sudo rm</code>,  which was a regrettable, catastrophic idea considering that I was agitated and half dozing off.<br/></p><p>A kernel in Linux has many associated files in <code>/boot</code>, take a look at the files I interacted with:<br/></p><p>- <strong>vmlinuz*</strong> – the Linux kernel<br/>- <strong>initrd*.img/initramfs*.img</strong>: initial RAM disk, a temporary root file system which the kernel uses before initializing and mounting the real file system<br/>- <strong>System.map*, symvers*, config*</strong>: in order, they contain a symbol lookup, exported kernel symbols, compile arguments which the kernel was built against. Only useful to developers and enthusiasts for debugging and building external kernel modules or just compiling their own kernel<br/></p><p><strong>vmlinux & initrd/initramfs</strong> are the core of the OS. Without any of them, you don't have bootable system.<br/></p><p>On my following reboot, <code>grub</code> didn't find any acceptable candidate out of my 3 bad installations, and entering recovery mode wasn't possible either.<br/>This was when I realized that I had failed to remove any kernel cleanly and corrupted all of them, even the rescue kernel. Another such case of full control over the system goes so wrong because of user error.<br/></p><p>Before the panic set in, I went through several diagnosis and possible treatment, cycling through each kernel entry on the <code>grub</code> menu, booted them up to read the errors. It turns out that when the initramfs image takes 10 times more disk space than the kernel, many will be inclined to remove the larger ones. All of my kernels were missing their respective initramfs file.<br/></p><p>The fix? I just had to reinstall the kernel again, or regenerate initramfs image for the other kernel that needed it. But without an OS to get into the root file system, how do I even run any commands?<br/></p><p>Hypothetically, with <code>grub</code>, one can go so far as <a target="_blank" href="https://firasuke.github.io/DOTSLASHLINUX/post/booting-the-linux-kernel-without-an-initrd-initramfs/">booting the kernel without an initrd/initramfs</a>. But the prerequisites require modifications to the kernel, baking transient loadable modules in initrd/initramfs into the kernel image. And when it fails, and it will for the first couple of times, you'll end up with an un-bootable system anyway, which brings us back to the ultimate recovery method: boot from live USB.<br/></p><p>Most Linux distributions comes with a live environment that you can launch into a functional, portable, ephemeral OS so users can mess around before they decide, and it sits right on the thumb drive. This is particularly helpful when you don't have an operable OS as you can just mount the root file system to the live environment then run repairs from there.<br/></p><h2>Recover the system<br/></h2><p>The objectives are: start the live environment from the USB, mount the limbo OS's partitions into the live system, <code>chroot /mnt</code> to set our shell session's root to <code>/mnt</code> <a href="#foot2" id="ref2">[^2]</a>, then we can reinstall the kernel.<br/></p><p>You don't need to <code>chroot</code> if your error can be fix by patching some files, but this isn't one of those cases because <code>dnf</code>, <code>grub</code> utilities and other programs we may need are configured to look for files from the root <code>/</code>, not from <code>/mnt/[...]</code>.<br/></p><p>First, set the USB device to the top of the boot order in the BIOS/UEFI.<br/>Next, we open a terminal of choice (there aren't many in the live system), identify the locations of the root file system, boot and EFI partitions with <code>fdisk -l</code> (or <code>lsblk -fs</code>). The output is pruned to show the relevant section:<br/></p><pre><code>Device           Start        End   Sectors   Size Type
+/dev/nvme0n1p1    2048    1230847   1228800   600M EFI System
+/dev/nvme0n1p2 1230848    3327999   2097152     1G Linux extended boot
+/dev/nvme0n1p3 3328000 1000214527 996886528 475.4G Linux filesystem
+</code></pre><p>Here we can identify all three partitions, but if you didn't split <code>/boot</code> into its own, yours would show two entries and you'll find <code>/boot</code> inside the file system, which means you don't have to run <code>mount</code> on the boot partition in the next step.<br/></p><pre><code>$ mount /dev/nvme0n1p3 /mnt
+$ mount /dev/nvme0n1p2 /mnt/boot
+$ mount /dev/nvme0n1p1 /mnt/boot/efi
+</code></pre><p><code>ls /mnt/</code> now should resemble your original root system.<br/></p><p>Next, we are going to <code>chroot /mnt</code> to set our current shell session's root as <code>/mnt</code>. Then we can run commands on the freshly grafted system to mend the kernel mishaps.<br/></p><p>For the <code>chroot</code> system to function properly, there are special resources from the host we need to 'register' to it, else the jailed system might be oblivious to basic devices and executable, like keyboard, network device, drivers and kernel interfaces that should live under <code>/</code>, but it won't find them because they actually live under the host's <code>/</code>.<br/></p><pre><code>$ mount --bind /sys /mnt/sys
+$ mount --bind /proc /mnt/proc
+$ mount --bind /run /mnt/proc
+$ mount --rbind /dev /mnt/dev
+$ chroot /mnt
+</code></pre><p>Don't forget to bind <code>/mnt/dev</code> recursively with <code>rbind</code> for the nested interfaces inside if you use pseudo-terminals such as <code>ssh</code>, <code>screen</code>, <code>tmux</code>, <code>xterm</code>.<br/></p><p>After that, you can use your system like usual. All the programs you've installed are available to you, well, not all will work flawlessly, some will probably crap out and hopefully not vital executables since you are running them from an old kernel back from when you flashed it to the USB stick. In my case, I was able to use an early Fedora 40 kernel released last year to repair my Fedora 42 with no problem.<br/></p><p>The last step is <code>dnf install kernel</code> and let the system rebuild the boot entries. After that, I recommend validate your kernel entries with <code>grub2-emu</code> before before shutting down.<br/></p><h2>Conclusion<br/></h2><p>This blunder reminds me that I have a reckless record of using <code>rm</code>, even after limiting myself from using it by aliasing <code>rm</code> to echo a warning instead, but that doesn't stop anyone if they are determined enough. Absolute authority and overconfidence don't usually have a good ending.<br/><hr><br/></p><p>[1] By default, <code>/boot</code> is configured as a separated partition to keep bootloaders' job accessing <code>/boot</code> simple and leave more elaborated setups such as encryption, RAID, network partition,... on the root file system to the kernel <a id="foot1" href="#ref1">↩</a><br/>[2] <code>chroot</code> allows processes to run in a user-designated root directory, which prevents interaction with files outside of its root by default. This is the early foundation of containerization, slowly evolved into jails then containers <a id="foot2" href="#ref2">↩</a><br/></p>
+    </div>
+  </body>
+</html>

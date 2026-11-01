@@ -1,6 +1,6 @@
 :root {
-  /* --main-bg: #fbf1c7; */
   --main-bg: cornsilk;
+  --code: crimson;
 }
 
 html {
@@ -14,6 +14,11 @@ body {
   font-size: 15px;
   line-height: 1.5;
   margin-bottom: 5em;
+}
+
+::selection {
+  background-color: indianred;
+  color: black;
 }
 
 img {
@@ -47,13 +52,10 @@ p {
   text-align: justify;
 }
 
-sup {
-  vertical-align: 0.3em;
-  font-size: 0.65em;
-}
-
 code {
-  color: crimson;
+  font-weight: bold;
+  background-color: white;
+  color: var(--code);
 }
 
 pre {
@@ -104,42 +106,20 @@ canvas.pixel {
 }
 
 blockquote {
-  background-color: #f3f3f3;
-  border: dashed 1px grey;
-  width: 97.5%;
-  font-style: italic;
+  background-color: wheat;
+  width: 95%;
   text-align: justify;
+  border: dashed 1px grey;
 
   padding: 1ch;
   padding-top: 2ch;
   padding-bottom: 2ch;
 
-  margin: 0ch;
-  margin-bottom: 2ch;
-  margin-top: 0ch;
-}
+  margin: 0 0 0 0;
 
-blockquote div {
-  text-transform: none;
-  text-align: right;
-  width: 100%;
-}
-
-table.hard,
-table.hard th,
-table.hard td {
-  border: 1px solid black;
-  border-collapse: collapse;
-  padding-left: 1ch;
-}
-table.hard td {
-  padding-right: 1ch;
-  padding-top: 0.8ch;
-  padding-bottom: 0.8ch;
-  text-align: right;
-}
-
-table.hard th {
-  font-weight: bold;
-  background-color: #bbb;
+  div {
+    text-transform: none;
+    text-align: right;
+    width: 100%;
+  }
 }
